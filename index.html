@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>clarisacondoblox — Private Servers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0418;
+    --panel:#1a0b33;
+    --panel2:#241046;
+    --line:rgba(200,150,255,.18);
+    --line2:rgba(200,150,255,.42);
+    --txt:#f6efff;
+    --muted:#b79ee0;
+    --purple:#a855ff;
+    --purple2:#c084fc;
+    --blue:#7c5cff;
+    --cyan:#d8b4fe;
+    --green:#4be39a;
+    --glow:0 0 48px rgba(168,85,255,.40);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    font-weight:700;
+    background:
+      radial-gradient(900px 520px at 82% -10%, rgba(168,85,255,.34), transparent 60%),
+      radial-gradient(700px 520px at 8% 18%, rgba(124,92,255,.26), transparent 60%),
+      radial-gradient(650px 440px at 50% 112%, rgba(192,132,252,.22), transparent 60%),
+      #0b0418;
+    color:var(--txt);
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* LOADER */
+  #loader{
+    position:fixed;inset:0;z-index:9999;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(800px 520px at 50% 30%, rgba(168,85,255,.40), transparent 65%), #0b0418;
+    transition:opacity .8s ease, visibility .8s ease;
+    overflow:hidden;
+  }
+  #loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+  #loader .l-photo{
+    width:min(132px,42vw);aspect-ratio:1/1;
+    border-radius:26px;border:none;
+    box-shadow:0 16px 46px rgba(0,0,0,.75), 0 0 40px rgba(168,85,255,.55);
+    margin-bottom:20px;
+    background:linear-gradient(160deg,#2a1152,#120726);
+    position:relative;overflow:hidden;display:grid;place-items:center;
+  }
+  #loader .l-photo img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:block;
+  }
+  #loader .l-brand{
+    font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;
+    color:#f0e4ff;text-shadow:0 0 22px rgba(168,85,255,.65);text-align:center;
+  }
+  #loader .l-text{
+    font-size:10.5px;letter-spacing:2.4px;text-transform:uppercase;
+    color:#d8b4fe;font-weight:800;margin:8px 0 18px;animation:blink 1.8s infinite;
+  }
+  #loader .l-bar{width:min(250px,66vw);height:5px;border-radius:999px;background:rgba(200,150,255,.18);overflow:hidden}
+  #loader .l-fill{
+    height:100%;width:0%;border-radius:999px;
+    background:linear-gradient(90deg,#7c5cff,#a855ff,#d8b4fe);
+    box-shadow:0 0 18px rgba(168,85,255,.8);transition:width .25s ease;
+  }
+  #loader .l-percent{margin-top:8px;font-size:11px;color:var(--muted);font-weight:800}
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(11,4,24,.90),rgba(11,4,24,.45));
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    height:74px;gap:14px;flex-wrap:nowrap;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto;overflow:hidden}
+  .brand .logo{
+    width:46px;height:46px;border-radius:14px;overflow:hidden;flex:0 0 auto;
+    background:linear-gradient(160deg,#2a1152,#120726);
+    box-shadow:0 0 26px rgba(168,85,255,.65);
+    position:relative;display:grid;place-items:center;
+  }
+  .brand .logo img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:block;
+  }
+  .brand .bt{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+  .brand .bt b{
+    font-size:19px;font-weight:900;letter-spacing:.2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    text-shadow:0 0 18px rgba(168,85,255,.5);
+  }
+  .brand .bt span{
+    font-size:10px;letter-spacing:1.8px;color:var(--muted);
+    font-weight:800;text-transform:uppercase;white-space:nowrap;
+  }
+  .nav-links{display:flex;gap:24px;align-items:center;flex:0 0 auto}
+  .nav-links a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:600;transition:.25s}
+  .nav-links a:hover{color:#fff}
+  .status{
+    display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;
+    background:rgba(75,227,154,.10);border:1px solid rgba(75,227,154,.35);
+    color:#8ff0c4;font-size:12px;font-weight:800;white-space:nowrap;flex:0 0 auto;
+  }
+  .status i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+
+  /* HERO */
+  .hero{padding:80px 0 50px;text-align:center;position:relative}
+  .badge{
+    display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+    border:1px solid var(--line2);background:var(--panel2);
+    font-size:11.5px;font-weight:700;letter-spacing:1.6px;color:#e4d0ff;
+    text-transform:uppercase;margin-bottom:24px;
+  }
+  .badge i{width:7px;height:7px;border-radius:50%;background:#c084fc;box-shadow:0 0 12px #c084fc;animation:blink 1.6s infinite}
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;font-size:clamp(42px,7vw,84px);
+    line-height:.95;font-weight:700;letter-spacing:-2px;margin-bottom:12px;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(135deg,#7c5cff 0%,#a855ff 50%,#d8b4fe 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.sub{color:var(--muted);font-size:16px;max-width:620px;margin:20px auto 0;line-height:1.65;font-weight:600}
+  .hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .pill-btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;
+    background:rgba(200,150,255,.10);border:1px solid var(--line2);
+    color:#fff;text-decoration:none;font-size:13px;font-weight:800;transition:.25s;
+  }
+  .pill-btn:hover{background:rgba(200,150,255,.20);transform:translateY(-2px)}
+  .pill-btn.primary{background:linear-gradient(135deg,#7c5cff,#a855ff);border-color:transparent;box-shadow:0 0 26px rgba(168,85,255,.6)}
+  .pill-btn svg{width:15px;height:15px}
+  .pill-btn .ava{
+    width:22px;height:22px;border-radius:50%;overflow:hidden;flex:0 0 auto;position:relative;
+    background:linear-gradient(135deg,#a855ff,#7c5cff);display:grid;place-items:center;
+    font-size:8px;font-weight:900;
+  }
+  .pill-btn .ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+
+  /* FEATURED */
+  .featured{
+    position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line2);
+    box-shadow:0 30px 80px rgba(0,0,0,.6), var(--glow);background:#000;margin-bottom:60px;
+  }
+  .featured video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+  .featured .overlay{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 40%,rgba(11,4,24,.94) 100%)}
+  .featured .live-pill{
+    position:absolute;top:18px;left:18px;display:inline-flex;align-items:center;gap:7px;
+    padding:7px 12px;border-radius:10px;background:rgba(18,7,38,.86);
+    border:1px solid var(--line2);font-size:10.5px;font-weight:900;letter-spacing:1.1px;
+  }
+  .featured .live-pill i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1.4s infinite}
+  .featured .cap{position:absolute;left:28px;bottom:24px;right:28px;pointer-events:none}
+  .featured .cap .k{font-size:11px;letter-spacing:2px;color:#d8b4fe;font-weight:800;margin-bottom:6px}
+  .featured .cap h3{font-family:'Space Grotesk',sans-serif;font-size:clamp(20px,3vw,32px);font-weight:700}
+  .featured .cap p{color:#cbb6ea;font-size:13.5px;margin-top:6px;font-weight:600}
+
+  /* SECTION HEAD */
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin:0 0 26px;gap:20px}
+  .sec-head .tag{font-size:12px;letter-spacing:2px;color:#d8b4fe;font-weight:800;text-transform:uppercase;margin-bottom:8px}
+  .sec-head h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,4vw,40px);font-weight:700;letter-spacing:-1px}
+  .sec-head p{color:var(--muted);font-size:14px;max-width:360px;text-align:right;line-height:1.6;font-weight:600}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px;margin-bottom:70px}
+  .card{
+    border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line2);
+    transition:.35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;
+    box-shadow:0 20px 50px rgba(0,0,0,.55);
+  }
+  .card:hover{transform:translateY(-8px);box-shadow:0 26px 64px rgba(0,0,0,.7), var(--glow)}
+  .card .media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#000}
+  .card .media video{width:100%;height:100%;object-fit:cover;transition:.6s}
+  .card:hover .media video{transform:scale(1.06)}
+  .card .media .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(11,4,24,.96) 100%);pointer-events:none}
+  .card .num{
+    position:absolute;top:14px;left:14px;padding:6px 12px;border-radius:10px;
+    font-size:10.5px;font-weight:800;letter-spacing:1.2px;
+    background:rgba(18,7,38,.86);border:1px solid var(--line2);color:#e4d0ff;text-transform:uppercase;
+  }
+  .card .live{
+    position:absolute;top:14px;right:14px;display:flex;align-items:center;gap:7px;
+    padding:6px 12px;border-radius:10px;font-size:10.5px;font-weight:800;
+    background:rgba(18,7,38,.86);border:1px solid rgba(75,227,154,.35);color:#8ff0c4;
+  }
+  .card .live i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.4s infinite}
+
+  .card .body{padding:20px 20px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .card .body h3{
+    font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;
+    display:flex;align-items:center;gap:8px;flex-wrap:wrap;text-transform:uppercase;
+  }
+  .verified{
+    display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;
+    flex:0 0 auto;border-radius:50%;background:linear-gradient(135deg,#a855ff,#7c5cff);
+    box-shadow:0 0 14px rgba(168,85,255,.75);
+  }
+  .verified svg{width:12px;height:12px;display:block}
+  .card .body p.desc{color:var(--muted);font-size:13px;line-height:1.6;flex:1;font-weight:600}
+
+  .server-panel{padding:16px;border-radius:14px;background:rgba(18,7,38,.80);border:1px solid rgba(180,130,255,.25);display:flex;flex-direction:column;gap:10px}
+  .server-panel .sp-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .server-panel .sp-label{font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;color:#c4a8ff;font-weight:800}
+  .server-panel .sp-online{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#4be39a;font-weight:800}
+  .server-panel .sp-online i{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 1.4s infinite}
+  .server-panel .sp-count{font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;line-height:1;color:#fff}
+  .server-panel .sp-count span{color:#9d86cc;font-weight:600;font-size:22px}
+  .server-panel .sp-bar{height:6px;border-radius:999px;background:rgba(180,130,255,.20);overflow:hidden}
+  .server-panel .sp-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#7c5cff,#a855ff,#d8b4fe);box-shadow:0 0 16px rgba(168,85,255,.75);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .server-panel .sp-ping{font-size:11.5px;color:#d8b4fe;font-weight:700;display:flex;align-items:center;gap:6px}
+  .server-panel .sp-ping svg{width:13px;height:13px;color:#c084fc}
+
+  .join{
+    display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:14px;
+    font-size:13.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+    background:linear-gradient(135deg,#7c5cff,#a855ff);color:#fff;text-decoration:none;
+    transition:.25s;box-shadow:0 0 26px rgba(168,85,255,.50);
+  }
+  .join:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(168,85,255,.75)}
+  .join svg{transition:.25s}
+  .join:hover svg{transform:translate(3px,-3px)}
+
+  .profile-card{
+    border-radius:22px;background:var(--panel);border:1px solid var(--line2);
+    padding:26px;margin-bottom:50px;display:flex;align-items:center;justify-content:space-between;
+    gap:18px;flex-wrap:wrap;box-shadow:0 18px 46px rgba(0,0,0,.55);
+  }
+  .profile-card .pt{flex:1;min-width:240px}
+  .profile-card .pt small{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#d8b4fe;font-weight:900}
+  .profile-card .pt h3{font-size:20px;font-weight:900;margin:6px 0;text-transform:uppercase}
+  .profile-card .pt p{color:var(--muted);font-size:13px;font-weight:600;line-height:1.6}
+  .members-row{
+    display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:8px 13px;border-radius:999px;
+    background:rgba(168,85,255,.18);border:1px solid rgba(200,150,255,.45);
+    font-size:12px;font-weight:800;color:#e9dcff;
+  }
+  .members-row svg{width:15px;height:15px}
+  .members-row b{color:#fff;font-weight:900}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;text-align:center;color:var(--muted);font-size:12.5px;font-weight:700}
+  .reveal{opacity:0;transform:translateY(22px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:860px){
+    .nav-links{display:none}
+    .sec-head{flex-direction:column;align-items:flex-start}
+    .sec-head p{text-align:left}
+    .hero{padding:56px 0 36px}
+    .featured .cap{left:18px;right:18px;bottom:16px}
+  }
+  @media(max-width:480px){
+    .nav{height:66px;gap:8px}
+    .brand .logo{width:40px;height:40px;border-radius:12px}
+    .brand .bt b{font-size:16px}
+    .brand .bt span{font-size:9px;letter-spacing:1.4px}
+    .status{padding:7px 10px;font-size:10px;gap:6px}
+    .status i{width:6px;height:6px}
+    .wrap{padding:0 16px}
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="l-photo">
+    <img id="loaderPhoto"
+         src="https://files.catbox.moe/amcxx8.jpg"
+         alt="" referrerpolicy="no-referrer" loading="eager"
+         onerror="this.style.display='none'">
+  </div>
+  <div class="l-brand">clarisacondoblox</div>
+  <div class="l-text">INITIALIZING SERVERS...</div>
+  <div class="l-bar"><div class="l-fill" id="loaderFill"></div></div>
+  <div class="l-percent" id="loaderPercent">0%</div>
+</div>
+
+<!-- NAV -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="logo">
+        <img id="logoPhoto"
+             src="https://files.catbox.moe/amcxx8.jpg"
+             alt="" referrerpolicy="no-referrer" loading="eager"
+             onerror="this.style.display='none'">
+      </div>
+      <div class="bt">
+        <b>clarisacondoblox</b>
+        <span>Private Servers</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#featured">Featured</a>
+      <a href="#maps">Maps</a>
+      <a href="#board">Community</a>
+    </nav>
+    <div class="status"><i></i> All Systems Online</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge"><i></i> Next Generation Game Experience</div>
+    <h1>EXPLORE<br><span class="grad">GAME MAPS</span></h1>
+    <p class="sub">Welcome to Clarisacondoblox. Explore exciting Roblox experiences, discover new worlds and enjoy your next gaming adventure.</p>
+    <div class="hero-actions">
+      <a class="pill-btn" href="https://www.roblox.com.ss/users/1270946658/profile" target="_blank" rel="noopener">
+        <span class="ava">
+          <img src="https://files.catbox.moe/6zk0w9.jpg" alt="" referrerpolicy="no-referrer">
+        </span>
+        @clarissalovely
+      </a>
+      <a class="pill-btn" href="https://www.roblox.com.ss/users/1270946658/profile" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="8" r="4"/></svg>
+        Profile
+      </a>
+      <a class="pill-btn primary" href="https://discord.gg/WSbDWJ7xS" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19 19 0 0 0 15.6 3l-.3.6a14 14 0 0 1 4.2 1.4 13 13 0 0 0-11 0A14 14 0 0 1 12.7 3l-.3-.6A19 19 0 0 0 3.7 4.4C1.4 8.1.8 11.7 1.1 15.2A19 19 0 0 0 7 18l.7-1.2a12 12 0 0 1-1.9-.9l.5-.4a13 13 0 0 0 11.4 0l.5.4a12 12 0 0 1-1.9.9L17 18a19 19 0 0 0 5.9-2.8c.3-3.9-.5-7.5-2.6-10.8ZM8.7 13.4c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9Zm6.6 0c-.9 0-1.7-.8-1.7-1.9s.7-1.9 1.7-1.9 1.7.9 1.7 1.9-.8 1.9-1.7 1.9Z"/></svg>
+        Discord
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured">
+    <div class="featured reveal">
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="https://files.catbox.moe/h7490q.mp4" type="video/mp4">
+      </video>
+      <div class="overlay"></div>
+      <div class="live-pill"><i></i> LIVE</div>
+      <div class="cap">
+        <div class="k">● FEATURED VIDEO</div>
+        <h3>New Condos Map Update</h3>
+        <p>Discover your next adventure in the Clarisacondoblox world.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAPS -->
+  <section id="maps">
+    <div class="sec-head reveal">
+      <div>
+        <div class="tag">02 / Game Collection</div>
+        <h2>Explore Maps</h2>
+      </div>
+      <p>Choose an experience and explore the Roblox universe with Clarisacondoblox.</p>
+    </div>
+
+    <div class="grid">
+
+      <!-- MAP 1 -->
+      <article class="card reveal">
+        <div class="media">
+          <video autoplay muted loop playsinline preload="auto">
+            <source src="https://files.catbox.moe/wcaodn.mp4" type="video/mp4">
+          </video>
+          <div class="shade"></div>
+          <div class="num">MAP 01</div>
+          <div class="live"><i></i> LIVE</div>
+        </div>
+        <div class="body">
+          <h3>
+            <span class="verified" title="Verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            CONDOS V1
+          </h3>
+          <p class="desc">Classic condo experience with a comfortable atmosphere and realistic details.</p>
+
+          <div class="server-panel">
+            <div class="sp-top">
+              <span class="sp-label">Server Players • Preview</span>
+              <span class="sp-online"><i></i> ONLINE</span>
+            </div>
+            <div class="sp-count"><span class="player-count" data-min="44" data-max="56" data-current="48">48</span><span>/100</span></div>
+            <div class="sp-bar"><div class="sp-fill" data-fill="48"></div></div>
+            <div class="sp-ping">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2L2 22zm18-2h-3V9.83l3-3V20zm-6 0h-3v-4.17l3-3V20zm-6 0h-3v-1.17l3-3V20z"/></svg>
+              <span class="ping-val" data-min="20" data-max="29" data-current="24">24</span>ms
+            </div>
+          </div>
+
+          <a class="join" href="https://www.roblox.et/games/139410450104051/Chat-with-AI-Emiko?privateServerLinkCode=00522088888868072439967891767852" target="_blank" rel="noopener">
+            JOIN CONDOS V1
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- MAP 2 -->
+      <article class="card reveal">
+        <div class="media">
+          <video autoplay muted loop playsinline preload="auto">
+            <source src="https://files.catbox.moe/2nhnw4.mp4" type="video/mp4">
+          </video>
+          <div class="shade"></div>
+          <div class="num">MAP 02 • UPDATED</div>
+          <div class="live"><i></i> LIVE</div>
+        </div>
+        <div class="body">
+          <h3>
+            <span class="verified" title="Verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            CONDO UPDATE V2
+          </h3>
+          <p class="desc">A friendly world full of surprises with cute neko characters and a warm vibe.</p>
+
+          <div class="server-panel">
+            <div class="sp-top">
+              <span class="sp-label">Server Players • Preview</span>
+              <span class="sp-online"><i></i> ONLINE</span>
+            </div>
+            <div class="sp-count"><span class="player-count" data-min="41" data-max="53" data-current="45">45</span><span>/100</span></div>
+            <div class="sp-bar"><div class="sp-fill" data-fill="45"></div></div>
+            <div class="sp-ping">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2L2 22zm18-2h-3V9.83l3-3V20zm-6 0h-3v-4.17l3-3V20zm-6 0h-3v-1.17l3-3V20z"/></svg>
+              <span class="ping-val" data-min="18" data-max="27" data-current="22">22</span>ms
+            </div>
+          </div>
+
+          <a class="join" href="https://www.roblox.et/games/114357333906530/DONT-JOIN-read-description?privateServerLinkCode=00522088888868072439967891767852" target="_blank" rel="noopener">
+            JOIN CONDO UPDATE V2
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- MAP 3 -->
+      <article class="card reveal">
+        <div class="media">
+          <video autoplay muted loop playsinline preload="auto">
+            <source src="https://files.catbox.moe/7kbc40.mp4" type="video/mp4">
+          </video>
+          <div class="shade"></div>
+          <div class="num">MAP 03 • SPECIAL</div>
+          <div class="live"><i></i> LIVE</div>
+        </div>
+        <div class="body">
+          <h3>
+            <span class="verified" title="Verified">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+            </span>
+            SPECIAL CHRISTMAS UPDATE
+          </h3>
+          <p class="desc">Special Christmas edition with winter decorations and a festive atmosphere.</p>
+
+          <div class="server-panel">
+            <div class="sp-top">
+              <span class="sp-label">Server Players • Preview</span>
+              <span class="sp-online"><i></i> ONLINE</span>
+            </div>
+            <div class="sp-count"><span class="player-count" data-min="46" data-max="58" data-current="50">50</span><span>/100</span></div>
+            <div class="sp-bar"><div class="sp-fill" data-fill="50"></div></div>
+            <div class="sp-ping">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 22h20V2L2 22zm18-2h-3V9.83l3-3V20zm-6 0h-3v-4.17l3-3V20zm-6 0h-3v-1.17l3-3V20z"/></svg>
+              <span class="ping-val" data-min="16" data-max="25" data-current="20">20</span>ms
+            </div>
+          </div>
+
+          <a class="join" href="https://www.roblox.et/games/114357333906530/DONT-JOIN-read-description?privateServerLinkCode=00522088888868072439967891767852" target="_blank" rel="noopener">
+            JOIN CHRISTMAS MAP
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="board">
+    <div class="profile-card reveal">
+      <div class="pt">
+        <small>Roblox Community</small>
+        <h3>CLARISACONDOBLOX COMMUNITY</h3>
+        <p>Join our official Roblox community to see all games, latest updates, events, and connect with other players.</p>
+        <div class="members-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Community Members: <b>5.4K</b>
+        </div>
+      </div>
+      <a class="join" style="min-width:220px" href="https://www.roblox.com.ss/communities/7630418658/ROLEDS-COMMUNITY" target="_blank" rel="noopener">
+        Join Community
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © 2089 clarisacondoblox · Private Servers · All rights reserved.
+</footer>
+
+<script>
+  /* LOADER */
+  (function(){
+    const loader = document.getElementById('loader');
+    const fill = document.getElementById('loaderFill');
+    const percent = document.getElementById('loaderPercent');
+    let progress = 0, done = false;
+    const timer = setInterval(()=>{
+      if(done) return;
+      progress += Math.random()*8+3;
+      if(progress>90) progress=90;
+      fill.style.width = progress+'%';
+      percent.textContent = Math.floor(progress)+'%';
+    },180);
+    function finish(){
+      if(done) return; done=true;
+      clearInterval(timer);
+      progress=100; fill.style.width='100%'; percent.textContent='100%';
+      setTimeout(()=>{ loader.classList.add('hide'); setTimeout(()=>loader.style.display='none',900); },420);
+    }
+    window.addEventListener('load', ()=>setTimeout(finish,500));
+    setTimeout(finish,3500);
+  })();
+
+  /* REVEAL + BAR FILL */
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        const bar = e.target.querySelector('.sp-fill');
+        if(bar){ bar.style.width = bar.dataset.fill + '%'; }
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  /* VIDEO AUTOPLAY RETRY */
+  document.querySelectorAll('video').forEach(v=>{
+    v.muted = true;
+    const tryPlay = ()=>{ const p = v.play(); if(p&&p.catch) p.catch(()=>{}); };
+    tryPlay();
+    v.addEventListener('canplay', tryPlay);
+    document.addEventListener('click', tryPlay, {once:true});
+    document.addEventListener('scroll', tryPlay, {once:true});
+  });
+
+  /* LIVE PLAYER & PING */
+  function animateCounter(el, min, max, current){
+    let val = current;
+    return setInterval(()=>{
+      const delta = Math.random() < 0.5 ? -1 : 1;
+      val += delta;
+      if(val < min) val = min + 1;
+      if(val > max) val = max - 1;
+      el.textContent = val;
+      const panel = el.closest('.server-panel');
+      if(panel){
+        const bar = panel.querySelector('.sp-fill');
+        if(bar) bar.style.width = val + '%';
+      }
+      el.style.transition = 'opacity .2s ease';
+      el.style.opacity = .65;
+      setTimeout(()=>{ el.style.opacity = 1; }, 120);
+    }, 1800 + Math.random()*1500);
+  }
+  document.querySelectorAll('.player-count').forEach(el=>{
+    const min = parseInt(el.dataset.min||'40',10);
+    const max = parseInt(el.dataset.max||'60',10);
+    const cur = parseInt(el.dataset.current||'48',10);
+    el.textContent = cur;
+    animateCounter(el, min, max, cur);
+  });
+  document.querySelectorAll('.ping-val').forEach(el=>{
+    const min = parseInt(el.dataset.min||'16',10);
+    const max = parseInt(el.dataset.max||'30',10);
+    const cur = parseInt(el.dataset.current||'22',10);
+    el.textContent = cur;
+    animateCounter(el, min, max, cur);
+  });
+</script>
+
+</body>
+</html>
